@@ -1,0 +1,5 @@
+id: skill.recon.dns
+version: 0.1.0
+name: Recon — DNS & subdomain discovery
+maintainer: your-team@example.com
+description: Basic recon skill for DNS and subdomain enumeration.

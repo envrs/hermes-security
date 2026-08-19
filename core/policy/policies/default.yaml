@@ -1,0 +1,33 @@
+id: default
+description: >-
+  Default deny-by-default policy. No rule matches, or any matching deny rule,
+  means the request is denied.
+rules:
+  # Explicit deny rules always win over allow rules.
+  - effect: deny
+    capabilities:
+      - exploit.validate
+  - effect: allow
+    capabilities:
+      - web.http.request
+      - dns.discover
+      - evidence.collect
+      - repo.analyze
+    agents:
+      - recon
+      - web_mapper
+      - evidence
+      - vulnerability_analyst
+      - commander
+      - reviewer
+    missions:
+      - authorized_security_assessment
+    risk:
+      - read
+      - analysis
+      - network
+approval:
+  required: false
+  approvers: []
+limits:
+  requests_per_minute: 30

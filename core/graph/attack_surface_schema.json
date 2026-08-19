@@ -1,0 +1,78 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Attack Surface / Knowledge Graph Schema",
+    "description": "A minimal JSON schema describing nodes and edges for an attack-surface knowledge graph used by Hermes Security OS MVP.",
+    "type": "object",
+    "properties": {
+        "nodes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "domain",
+                            "endpoint",
+                            "service",
+                            "repository",
+                            "technology",
+                            "vulnerability",
+                            "finding",
+                            "evidence",
+                            "asset"
+                        ]
+                    },
+                    "labels": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "properties": {
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "id",
+                    "type"
+                ]
+            }
+        },
+        "edges": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string"
+                    },
+                    "target": {
+                        "type": "string"
+                    },
+                    "relation": {
+                        "type": "string"
+                    },
+                    "properties": {
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "source",
+                    "target",
+                    "relation"
+                ]
+            }
+        },
+        "metadata": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "nodes",
+        "edges"
+    ]
+}

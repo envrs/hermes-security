@@ -1,0 +1,17 @@
+.env
+.venv/
+.venv312/
+/node_modules/
+/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+dist/
+coverage/
+artifacts/
+
+# Runtime-generated artifacts
+core/audit/*.jsonl
+core/evidence/store_data/
+core/graph/example_graph.json

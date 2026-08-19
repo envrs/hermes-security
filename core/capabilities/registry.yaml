@@ -1,0 +1,56 @@
+---
+- id: web.http.request
+  name: HTTP Request
+  description: Make HTTP requests to targets within mission scope.
+  risk_class: network
+  approval_required: false
+  version: 1.0.0
+  owner: platform
+  input_schema:
+    type: object
+    properties:
+      path:
+        type: string
+        default: /
+    required:
+      - path
+
+- id: dns.discover
+  name: DNS Discovery
+  description: Enumerate DNS records and subdomains via passive/active methods.
+  risk_class: network
+  approval_required: false
+  version: 1.0.0
+  owner: platform
+
+- id: exploit.validate
+  name: Exploit Validator
+  description: Run controlled exploit validations in a sandbox.
+  risk_class: privileged
+  approval_required: true
+  version: 1.0.0
+  owner: platform
+  required_evidence: true
+
+- id: evidence.collect
+  name: Evidence Collector
+  description: Collect screenshots, requests/responses, and artifacts for findings.
+  risk_class: read
+  approval_required: false
+  version: 1.0.0
+  owner: platform
+
+- id: repo.analyze
+  name: Repository Analysis
+  description: Statically analyze source repositories for dependency and code issues.
+  risk_class: analysis
+  approval_required: false
+  version: 1.0.0
+  owner: platform
+
+- id: hermes.run
+  name: Hermes Runtime
+  description: Launch a Hermes agent runtime task within mission scope.
+  risk_class: execution
+  version: 1.0.0
+  owner: platform

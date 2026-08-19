@@ -1,0 +1,66 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Capability",
+    "description": "A registered capability in the Hermes Security OS registry. Declaring a capability grants nothing; an explicit policy allow rule is required for execution.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "risk_class": {
+            "type": "string",
+            "enum": [
+                "read",
+                "analysis",
+                "network",
+                "execution",
+                "privileged",
+                "destructive"
+            ]
+        },
+        "risk": {
+            "description": "Legacy risk level (low/medium/high); prefer risk_class.",
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+        },
+        "approval_required": {
+            "type": "boolean"
+        },
+        "version": {
+            "type": "string"
+        },
+        "owner": {
+            "type": "string"
+        },
+        "required_evidence": {
+            "type": "boolean"
+        },
+        "input_schema": {
+            "type": "object"
+        },
+        "output_schema": {
+            "type": "object"
+        },
+        "dependencies": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "deprecated": {
+            "type": "boolean"
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "risk_class"
+    ]
+}

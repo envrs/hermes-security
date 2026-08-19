@@ -1,0 +1,27 @@
+id: mission_2026_001
+state: authorized
+objective:
+  type: authorized_security_assessment
+  description: Quick assessment of staging web & API surfaces
+scope:
+  targets:
+    - staging-app.example.test
+    - api.staging.example.test
+  exclusions:
+    - production-payment.example.test
+authorization:
+  reference: AUTH-2026-001
+  expires: 2026-09-01
+agents:
+  - commander
+  - recon
+  - web_mapper
+  - vulnerability_analyst
+  - evidence
+  - reviewer
+constraints:
+  destructive_actions: false
+  credential_testing: false
+  data_exfiltration: false
+evidence:
+  required: true

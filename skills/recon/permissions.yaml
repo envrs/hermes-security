@@ -1,0 +1,7 @@
+capability: dns.discover
+scope: |
+  - targets must be within mission.scope.targets
+limits:
+  requests_per_minute: 60
+approval:
+  required: false
